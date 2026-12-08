@@ -245,6 +245,10 @@ nav.menu a:hover{background:var(--brand-soft);color:var(--brand-deep)}
     document.title = l==='en' ? '0 Euro Souvenir – Map and collection for 0 euro banknotes' : '0 Euro Souvenir – Mappa e collezione banconote 0 euro';
     var gp=document.querySelector('[data-badge=google]'); if(gp) gp.src='https://play.google.com/intl/'+(l==='en'?'en_us':'it')+'/badges/static/images/badges/'+(l==='en'?'en':'it')+'_badge_web_generic.png';
     var soon=document.querySelector('.store-soon'); if(soon) soon.setAttribute('data-label', l==='en'?'Soon':'Presto');
+    // I link all'app web portano la lingua scelta qui
+    document.querySelectorAll('a[href^="https://app.zeroeurosouvenir.eu"]').forEach(function(a){
+      var u=new URL(a.href); u.searchParams.set('lang',l); a.href=u.toString();
+    });
     try{ localStorage.setItem(KEY,l); }catch(e){}
   }
   var l='it';
