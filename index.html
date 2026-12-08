@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#7B3FBF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -91,7 +92,33 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px}
 footer small{display:block;color:var(--subtle);max-width:46em}
 
+/* menu */
+.top-right{display:flex;align-items:center;gap:18px}
+nav.menu{display:flex;gap:4px}
+nav.menu a{color:var(--muted);text-decoration:none;font:500 15px 'DM Sans',sans-serif;padding:8px 12px;border-radius:999px}
+nav.menu a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.login{background:var(--brand);color:#fff!important;text-decoration:none;font:700 14px 'DM Sans',sans-serif;padding:9px 16px;border-radius:999px}
+/* azioni hero */
+.btn.primary{background:var(--brand);box-shadow:0 8px 20px rgba(123,63,191,.28)}
+.stores{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.stores img{height:44px;display:block}
+.store-soon{position:relative;opacity:.45;filter:grayscale(1)}
+.store-soon::after{content:attr(data-label);position:absolute;right:-6px;top:-9px;background:var(--brand);color:#fff;font:700 10px 'DM Sans',sans-serif;padding:2px 7px;border-radius:999px;filter:none}
+/* mappa vera */
+.livemap{position:relative;height:460px;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(26,36,56,.18);border:1px solid var(--border);background:#EEF0EA}
+.livemap #map{position:absolute;inset:0}
+.livemap .open{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);text-decoration:none;color:var(--ink)}
+.livemap .open b{font:700 15px 'Bricolage Grotesque',sans-serif}
+.livemap .open span{background:var(--brand);color:#fff;font:700 13px 'DM Sans',sans-serif;padding:8px 12px;border-radius:12px;white-space:nowrap}
+/* numeri */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-36px 0 64px}
+.stat{background:var(--raised);border:1px solid var(--border);border-radius:18px;padding:18px 20px}
+.stat b{display:block;font:700 32px 'Bricolage Grotesque',sans-serif;color:var(--brand-deep);letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:14px}
+@media (max-width:980px){ nav.menu{display:none} }
 @media (max-width:820px){
+  .stats{grid-template-columns:1fr;margin-top:0}
+  .livemap{height:360px}
   .hero{grid-template-columns:1fr;gap:36px;padding-bottom:48px}
   .cards{grid-template-columns:1fr}
   .priv{grid-template-columns:1fr}
@@ -102,9 +129,17 @@ footer small{display:block;color:var(--subtle);max-width:46em}
 <div class="wrap">
   <header>
     <a class="brand" href="./"><div class="logo"><span>€</span></div>0 Euro Souvenir</a>
+    <div class="top-right">
+      <nav class="menu">
+        <a href="https://app.zeroeurosouvenir.eu/map" data-it="Mappa" data-en="Map"></a>
+        <a href="https://app.zeroeurosouvenir.eu/catalogo" data-it="Catalogo" data-en="Catalogue"></a>
+        <a href="#funzioni" data-it="Funzioni" data-en="Features"></a>
+      </nav>
     <div class="lang" role="group" aria-label="Lingua / Language">
-      <button data-l="it" aria-pressed="true">IT</button>
-      <button data-l="en" aria-pressed="false">EN</button>
+        <button data-l="it" aria-pressed="true">IT</button>
+        <button data-l="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="login" href="https://app.zeroeurosouvenir.eu/auth/login" data-it="Accedi" data-en="Sign in"></a>
     </div>
   </header>
 
@@ -114,36 +149,31 @@ footer small{display:block;color:var(--subtle);max-width:46em}
       <p class="lead" data-it="La mappa e il diario di collezione per chi ama le banconote 0 euro souvenir: distributori, negozi e bookshop segnalati dai collezionisti, più la tua collezione sempre con te."
          data-en="The map and collection diary for fans of 0 euro souvenir banknotes: machines, shops and bookshops reported by collectors, plus your collection always with you."></p>
       <div class="cta">
-        <a class="btn" href="https://app.zeroeurosouvenir.eu/map" data-it="Apri la mappa sul web" data-en="Open the map on the web"></a>
-        <a class="btn" href="https://apps.apple.com/app/id6826674806" data-it="Scarica su App Store" data-en="Download on the App Store"></a>
-        <span class="btn soon" data-it="Presto su Google Play" data-en="Coming soon to Google Play"></span>
+        <a class="btn primary" href="https://app.zeroeurosouvenir.eu/map" data-it="Apri la mappa" data-en="Open the map"></a>
         <a class="btn ghost" href="#funzioni" data-it="Scopri cosa fa" data-en="See what it does"></a>
       </div>
-      <p class="note" data-it="Per iPhone e dal browser, presto anche Android. Gratuita." data-en="For iPhone and in your browser, Android coming soon. Free."></p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6826674806" aria-label="App Store"><img data-badge="apple" src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/it-it" alt="Download on the App Store"></a>
+        <span class="store-soon" data-label="Presto"><img data-badge="google" src="https://play.google.com/intl/it/badges/static/images/badges/it_badge_web_generic.png" alt="Google Play" style="height:64px;margin:-10px"></span>
+      </div>
+      <p class="note" data-it="Gratis. Dal browser e su iPhone, presto anche su Android." data-en="Free. In your browser and on iPhone, Android coming soon."></p>
     </div>
 
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="map">
-          <div class="water" style="left:-30px;bottom:30px;width:150px;height:90px"></div>
-          <div class="road" style="left:-10px;top:120px;width:300px;height:14px;transform:rotate(-12deg)"></div>
-          <div class="road" style="left:90px;top:-10px;width:14px;height:340px;transform:rotate(14deg)"></div>
-          <div class="road" style="left:20px;top:210px;width:260px;height:10px;transform:rotate(8deg)"></div>
-          <div class="search" data-it="Cerca città o luogo" data-en="Search city or place"></div>
-          <div class="pin" style="left:34px;top:100px"><i>€</i></div>
-          <div class="pin" style="left:178px;top:92px"><i>€</i></div>
-          <div class="cluster" style="left:176px;top:176px">6</div>
-          <div class="pin big" style="left:96px;top:128px"><i>€</i></div>
-          <div class="me" style="left:60px;top:210px"></div>
-        </div>
-        <div class="sheet">
-          <div class="h"></div>
-          <b>Museo Civico <small>350 m</small></b>
-          <div class="badges"><span class="chip" data-it="Bookshop" data-en="Bookshop"></span><span class="ok" data-it="Disponibile · 2 giorni fa" data-en="Available · 2 days ago"></span></div>
-          <div class="row"><span data-it="Indicazioni" data-en="Directions"></span><span data-it="Dettagli" data-en="Details"></span></div>
-        </div>
-      </div>
+    <div class="livemap">
+      <div id="map" aria-label="Mappa dei punti vendita"></div>
+      <a class="open" href="https://app.zeroeurosouvenir.eu/map">
+        <b data-it="Tutti i punti vendita in Europa" data-en="Every point of sale in Europe"></b>
+        <span data-it="Apri la mappa →" data-en="Open the map →"></span>
+      </a>
     </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="n-punti">—</b><span data-it="punti vendita segnalati" data-en="points of sale reported"></span></div>
+    <div class="stat"><b id="n-banconote">—</b><span data-it="banconote nel catalogo" data-en="banknotes in the catalogue"></span></div>
+    <div class="stat"><b id="n-paesi">—</b><span data-it="paesi" data-en="countries"></span></div>
   </div>
 </div>
 
@@ -213,6 +243,9 @@ footer small{display:block;color:var(--subtle);max-width:46em}
     document.querySelectorAll('a[href="privacy.html"]').forEach(function(a){ a.setAttribute('href', l==='en'?'privacy-en.html':'privacy.html'); });
     document.querySelectorAll('a[href="termini.html"]').forEach(function(a){ a.setAttribute('href', l==='en'?'terms-en.html':'termini.html'); });
     document.title = l==='en' ? '0 Euro Souvenir – Map and collection for 0 euro banknotes' : '0 Euro Souvenir – Mappa e collezione banconote 0 euro';
+    var ap=document.querySelector('[data-badge=apple]'); if(ap) ap.src='https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/'+(l==='en'?'en-us':'it-it');
+    var gp=document.querySelector('[data-badge=google]'); if(gp) gp.src='https://play.google.com/intl/'+(l==='en'?'en_us':'it')+'/badges/static/images/badges/'+(l==='en'?'en':'it')+'_badge_web_generic.png';
+    var soon=document.querySelector('.store-soon'); if(soon) soon.setAttribute('data-label', l==='en'?'Soon':'Presto');
     try{ localStorage.setItem(KEY,l); }catch(e){}
   }
   var l='it';
@@ -220,6 +253,58 @@ footer small{display:block;color:var(--subtle);max-width:46em}
   if(l!=='it'&&l!=='en') l=(navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en';
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){apply(b.dataset.l);}); });
   apply(l);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+  // Dati pubblici (stessa chiave pubblica dell'app): punti vendita e numero di banconote
+  var URL='https://nmesakigefpdhanxcexr.supabase.co/rest/v1/';
+  var H={apikey:'sb_publishable_0sRXlFqQasJ4DDD37iIWCA_hnpt1SxN'};
+  var fmt=function(n){return n.toLocaleString(document.documentElement.lang==='en'?'en-GB':'it-IT');};
+  function count(table){
+    return fetch(URL+table+'?select=id',{method:'HEAD',headers:Object.assign({Prefer:'count=exact',Range:'0-0'},H)})
+      .then(function(r){return +(r.headers.get('content-range')||'/0').split('/')[1];});
+  }
+  function allPoints(){
+    var out=[];
+    function page(from){
+      return fetch(URL+'punti_vendita?select=lat,lng,paese,status&order=id',{headers:Object.assign({Range:from+'-'+(from+999)},H)})
+        .then(function(r){return r.json();})
+        .then(function(rows){ out=out.concat(rows||[]); return rows&&rows.length===1000?page(from+1000):out; });
+    }
+    return page(0);
+  }
+  count('emissioni').then(function(n){ if(n) document.getElementById('n-banconote').textContent=fmt(n); });
+
+  var map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[10,50],zoom:3.4,attributionControl:{compact:true},cooperativeGestures:true});
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  var pts=allPoints();
+  pts.then(function(rows){
+    rows=rows.filter(function(r){return r.lat!=null&&r.lng!=null;});
+    document.getElementById('n-punti').textContent=fmt(rows.length);
+    var paesi={}; rows.forEach(function(r){ if(r.paese) paesi[r.paese.trim().toLowerCase()]=1; });
+    document.getElementById('n-paesi').textContent=fmt(Object.keys(paesi).length);
+  });
+  map.on('load',function(){
+    pts.then(function(rows){
+      map.addSource('punti',{type:'geojson',cluster:true,clusterRadius:42,data:{type:'FeatureCollection',features:rows.filter(function(r){return r.lat!=null;}).map(function(r){
+        return {type:'Feature',properties:{esaurito:r.status==='esaurito'},geometry:{type:'Point',coordinates:[r.lng,r.lat]}};})}});
+      map.addLayer({id:'gruppi',type:'circle',source:'punti',filter:['has','point_count'],paint:{
+        'circle-color':'#ffffff','circle-stroke-color':'#7B3FBF','circle-stroke-width':3,
+        'circle-radius':['step',['get','point_count'],14,20,18,100,24]}});
+      map.addLayer({id:'gruppi-n',type:'symbol',source:'punti',filter:['has','point_count'],
+        layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Bold'],'text-size':12},paint:{'text-color':'#68359F'}});
+      map.addLayer({id:'punto',type:'circle',source:'punti',filter:['!',['has','point_count']],paint:{
+        'circle-color':['case',['get','esaurito'],'#B4503A','#7B3FBF'],'circle-radius':6,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+      map.on('click','gruppi',function(e){ map.easeTo({center:e.features[0].geometry.coordinates,zoom:map.getZoom()+2}); });
+      map.on('click','punto',function(){ location.href='https://app.zeroeurosouvenir.eu/map'; });
+      ['gruppi','punto'].forEach(function(l){
+        map.on('mouseenter',l,function(){map.getCanvas().style.cursor='pointer';});
+        map.on('mouseleave',l,function(){map.getCanvas().style.cursor='';});
+      });
+    });
+  });
 })();
 </script>
 </body>
