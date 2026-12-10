@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zeroeurosouvenir.eu/sitemap.xml
+Sitemap: https://app.zeroeurosouvenir.eu/sitemap.xml
